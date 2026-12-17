@@ -341,6 +341,7 @@ if (templatesPage) {
   });
 
 }
+
 // ==========================================
 // CARRUSEL DE PROYECTOS — ARRASTRAR Y DESLIZAR
 // ==========================================
@@ -349,16 +350,25 @@ const draggableCarousel = document.querySelector(".carousel");
 const draggableTrack = document.querySelector(".carousel-track");
 
 if (draggableCarousel && draggableTrack) {
+
   let isDragging = false;
   let startX = 0;
+  let initialX = 0;
   let currentX = 0;
   let hasMoved = false;
   let suppressClick = false;
+  let captureTarget = null;
 
   const animationDuration = 42;
 
+  // INICIAR ARRASTRE
   draggableCarousel.addEventListener("pointerdown", (e) => {
+
     if (e.pointerType === "mouse" && e.button !== 0) return;
+
+    // Reiniciar estado
+    suppressClick = false;
+    hasMoved = false;
 
     const transform = getComputedStyle(draggableTrack).transform;
 
@@ -367,17 +377,31 @@ if (draggableCarousel && draggableTrack) {
       : new DOMMatrixReadOnly(transform).m41;
 
     startX = e.clientX;
-    hasMoved = false;
+    initialX = currentX;
+
     isDragging = true;
 
+    // Detener animación automática
     draggableTrack.style.animation = "none";
     draggableTrack.style.transform = `translateX(${currentX}px)`;
 
     draggableCarousel.classList.add("is-dragging");
-    draggableCarousel.setPointerCapture(e.pointerId);
+
+    // Capturar el puntero en el enlace si el arrastre
+    // comenzó sobre uno, para conservar su interacción.
+    const link = e.target instanceof Element
+      ? e.target.closest("a")
+      : null;
+
+    captureTarget = link || draggableCarousel;
+
+    captureTarget.setPointerCapture(e.pointerId);
   });
 
+
+  // MOVER CARRUSEL
   draggableCarousel.addEventListener("pointermove", (e) => {
+
     if (!isDragging) return;
 
     const distance = e.clientX - startX;
@@ -386,54 +410,85 @@ if (draggableCarousel && draggableTrack) {
       hasMoved = true;
     }
 
-    if (hasMoved) {
-      currentX = currentX + distance;
-      startX = e.clientX;
+    if (!hasMoved) return;
 
-      draggableTrack.style.transform = `translateX(${currentX}px)`;
-    }
+    currentX = initialX + distance;
+
+    draggableTrack.style.transform =
+      `translateX(${currentX}px)`;
   });
 
-  function stopDragging() {
+
+  // FINALIZAR ARRASTRE
+  function stopDragging(e) {
+
     if (!isDragging) return;
 
     isDragging = false;
+
     draggableCarousel.classList.remove("is-dragging");
 
+    // Si realmente hubo arrastre, evitar solamente
+    // el clic generado por ese mismo movimiento.
     if (hasMoved) {
+
       suppressClick = true;
+
+      setTimeout(() => {
+        suppressClick = false;
+      }, 0);
 
       const loopDistance = draggableTrack.scrollWidth / 2;
 
-      currentX = ((currentX % loopDistance) - loopDistance) % loopDistance;
+      if (loopDistance > 0) {
 
-      const progress = Math.abs(currentX) / loopDistance;
-      const delay = -(progress * animationDuration);
+        currentX =
+          ((currentX % loopDistance) - loopDistance) % loopDistance;
 
-      draggableTrack.style.animation = "none";
-      draggableTrack.style.transform = "";
+        const progress = Math.abs(currentX) / loopDistance;
+        const delay = -(progress * animationDuration);
 
-      void draggableTrack.offsetWidth;
+        draggableTrack.style.animation = "none";
+        draggableTrack.style.transform = "";
 
-      draggableTrack.style.animation =
-        `carousel-scroll ${animationDuration}s linear infinite`;
+        void draggableTrack.offsetWidth;
 
-      draggableTrack.style.animationDelay = `${delay}s`;
+        draggableTrack.style.animation =
+          `carousel-scroll ${animationDuration}s linear infinite`;
+
+        draggableTrack.style.animationDelay = `${delay}s`;
+      }
+
     } else {
+
+      // Si fue un clic normal, conservar el enlace.
       draggableTrack.style.transform = "";
+
       draggableTrack.style.animation =
         `carousel-scroll ${animationDuration}s linear infinite`;
+
     }
+
+    captureTarget = null;
   }
 
+
+  // EVENTOS DEL PUNTERO
   draggableCarousel.addEventListener("pointerup", stopDragging);
   draggableCarousel.addEventListener("pointercancel", stopDragging);
 
+
+  // BLOQUEAR ÚNICAMENTE EL CLIC POSTERIOR A UN ARRASTRE
   draggableCarousel.addEventListener("click", (e) => {
+
     if (suppressClick) {
+
       e.preventDefault();
       e.stopPropagation();
+
       suppressClick = false;
     }
+
   }, true);
+
 }
