@@ -7,9 +7,9 @@
   <title>Flor — Diseño Gráfico y desarrollo web</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Kumbh+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <link rel="icon" type="image/png" href="logo personal.png"
+  <link rel="icon" type="image/png" href="logo personal.png">
 </head>
 <body>
   <header class="site-header">
@@ -37,26 +37,61 @@
   </header>
 
   <main>
-    <section class="hero" id="inicio">
-      <div class="hero-copy">
-        <p class="eyebrow">DISEÑO GRÁFICO + DESARROLLO WEB</p>
-        <h1>Tu marca se <em><span class="resaltado2">merece</span></em> una<br><span class="resaltado1">imagen</span> que la represente</h1>
-        <p class="hero-description">Diseño y comunicación visual para emprendimientos<br class="desktop-break"> y profesionales independientes.</p>
-        <div class="hero-actions">
-          <a class="button button-dark" href="#contacto">Trabajemos juntos <span>↗</span></a>
-          <a class="button button-light" href="#proyectos">Ver mis proyectos</a>
-        </div>
+   <section class="hero" id="inicio">
+  <div class="hero-main">
+    <div class="hero-copy">
+      <p class="eyebrow">DISEÑO GRÁFICO + DESARROLLO WEB</p>
+
+      <h1>
+        Tu marca se <em><span class="resaltado2">merece</span></em> una<br>
+        <span class="resaltado1">imagen</span> que la represente
+      </h1>
+
+      <p class="hero-description">
+        Diseño y comunicación visual para emprendimientos<br class="desktop-break">
+        y profesionales independientes.
+      </p>
+
+      <div class="hero-actions">
+        <a class="button button-dark" href="#contacto">
+          Trabajemos juntos <span>↗</span>
+        </a>
+        <a class="button button-light" href="#proyectos">
+          Ver mis proyectos
+        </a>
       </div>
-      <div class="starburst" aria-hidden="true"></div>
-      <div class="hero-bottom">
-        <span>IDEAS QUE TOMAN FORMA</span>
-        <span>BUEN DISEÑO, MEJORES EXPERIENCIAS ↘</span>
-      </div>
-    </section>
+    </div>
+
+    <div class="hero-stickers" aria-label="Disponible para trabajar">
+      <img
+        class="sticker-open"
+        src="img/sticker open to work.png"
+        alt="Open to work"
+      >
+
+      <img
+        class="sticker-star"
+        src="img/sticker star 2.png"
+        alt=""
+        aria-hidden="true"
+      >
+      <img
+  class="sticker-extra"
+  src="img/sticker star.png"
+  alt="Descripción del sticker"
+>
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    <span>IDEAS QUE TOMAN FORMA</span>
+    <span>BUEN DISEÑO, MEJORES EXPERIENCIAS ↘</span>
+  </div>
+</section>
 
     <section class="services-section" id="servicios">
       <div class="service-cards" aria-label="Servicios">
-        <article class="service-card card-lilac"  style="color: #6C54E2;">
+        <article class="service-card card-lilac"  style="color: #FFFFFB;">
           <span class="card-number">01 / DISEÑO WEB</span>
           <div class="paper-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           <div class="service-card-bottom">
@@ -65,7 +100,7 @@
             <a href="#contacto" aria-label="Consultar por diseño web">Hablemos ↗</a>
           </div>
         </article>
-        <article class="service-card card-lime"  style="color: #8BB406;">
+        <article class="service-card card-lime"  style="color: #452312;">
           <span class="card-number">02 / MANEJO DE REDES</span>
           <div class="paper-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           <div class="service-card-bottom">
@@ -74,7 +109,7 @@
             <a href="#contacto" aria-label="Consultar por manejo de redes">Hablemos ↗</a>
           </div>
         </article>
-        <article class="service-card card-blue"  style="color: #5483E2;">
+        <article class="service-card card-blue"  style="color: #452312;">
           <span class="card-number">03 / PLANTILLAS WEB</span>
           <div class="paper-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           <div class="service-card-bottom">
@@ -83,7 +118,7 @@
             <a href="plantillas.html" aria-label="Ver plantillas web">Ver plantillas ↗</a>
           </div>
         </article>
-        <article class="service-card card-paper"  style="color: #444;">
+        <article class="service-card card-paper"  style="color: #FFFFFB;">
           <span class="card-number">04 / DISEÑO EDITORIAL</span>
           <div class="paper-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           <div class="service-card-bottom">
@@ -121,11 +156,9 @@
     target="_blank"
     rel="noopener noreferrer"
   >
-    <img
-      class="project-image"
-      src="img2/instagram valeria (1).gif"
-      alt="Proyecto de identidad visual"
-    >
+    <video autoplay muted loop playsinline>
+  <source src="img/instagram valeria.mp4" type="video/mp4">
+</video>
     <span class="project-overlay">Ver proyecto Valeria ↗</span>
   </a>
   <p>Identidad + Manejo de Redes</p>
